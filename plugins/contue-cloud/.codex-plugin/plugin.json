@@ -24,7 +24,10 @@
       "Write"
     ],
     "logo": "./assets/icon.png",
-    "composerIcon": "./assets/icon.png"
+    "composerIcon": "./assets/icon.png",
+    "websiteURL": "https://getcontue.com",
+    "privacyPolicyURL": "https://getcontue.com/privacy",
+    "termsOfServiceURL": "https://getcontue.com/terms"
   },
   "license": "MIT",
   "repository": "https://github.com/GetContue/contue"
