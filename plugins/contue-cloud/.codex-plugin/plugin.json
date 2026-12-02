@@ -1,7 +1,7 @@
 {
-  "name": "contue",
-  "version": "0.1.0",
-  "description": "Contue 在线插件：协议和在线 MCP 连接，给没有本机 Contue App 的云端会话用。",
+  "name": "contue-cloud",
+  "version": "1.0.0",
+  "description": "Contue for cloud and remote agents: the Contue protocol skill plus the online MCP connection at getcontue.com.",
   "author": {
     "name": "Contue",
     "url": "https://getcontue.com"
@@ -15,8 +15,8 @@
   "mcpServers": "./mcp.json",
   "interface": {
     "displayName": "Contue Cloud",
-    "shortDescription": "在线 Contue 协议和连接",
-    "longDescription": "Contue 在线插件：协议和在线 MCP 连接，给没有本机 Contue App 的云端会话用。",
+    "shortDescription": "Contue protocol and online connection",
+    "longDescription": "Contue for cloud and remote agents: the Contue protocol skill plus the online MCP connection at getcontue.com.",
     "developerName": "Contue",
     "category": "Productivity",
     "capabilities": [
@@ -26,5 +26,6 @@
     "logo": "./assets/icon.png",
     "composerIcon": "./assets/icon.png"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "repository": "https://github.com/GetContue/contue"
 }

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "contue",
-  "version": "0.1.0",
-  "description": "Contue issue tracking for AI agents via remote MCP (getcontue.com) and Contue protocol skill. Plugin install is free; online storage beyond the free tier is billed separately.",
+  "name": "contue-cloud",
+  "version": "1.0.0",
+  "description": "Contue for cloud and remote agents: the Contue protocol skill plus the online MCP connection at getcontue.com.",
   "author": {
     "name": "Contue",
     "url": "https://getcontue.com"
@@ -10,15 +10,14 @@
   "homepage": "https://getcontue.com",
   "keywords": [
     "contue",
-    "mcp",
-    "issue-tracking"
+    "mcp"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Contue Cloud",
-        "shortDescription": "在线 Contue 协议和连接",
-        "longDescription": "Contue 在线插件：协议和在线 MCP 连接，给没有本机 Contue App 的云端会话用。",
+        "shortDescription": "Contue protocol and online connection",
+        "longDescription": "Contue for cloud and remote agents: the Contue protocol skill plus the online MCP connection at getcontue.com.",
         "developerName": "Contue",
         "category": "Productivity",
         "capabilities": [
@@ -31,6 +30,5 @@
     }
   },
   "license": "MIT",
-  "repository": "https://github.com/GetContue/contue",
-  "logo": "assets/icon.png"
+  "repository": "https://github.com/GetContue/contue"
 }

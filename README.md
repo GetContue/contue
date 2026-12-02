@@ -1,29 +1,51 @@
 # Contue
 
-Official Contue plugin for Cursor, Grok Bot, and other Agent Plugins hosts.
+Official Contue plugin for AI coding agents and chat hosts.
 
-Connects to Contue’s remote MCP at `https://getcontue.com/mcp` (streamable HTTP + OAuth) and ships the Contue protocol skill for issue tracking across AI agents.
+The `contue-cloud` plugin connects your agent to Contue's online MCP at `https://getcontue.com/mcp` (streamable HTTP + OAuth) and ships the Contue protocol skill, so conclusions from your conversations are recorded on Contue issues.
 
 ## Install
 
-- **Cursor / Grok Bot marketplace** (after listing): search for Contue and install.
-- **From this repo**: clone or add as a plugin source pointing at this repository root.
+**Claude Code**
 
-After install, open Contue’s authorize page when prompted, sign in with email code, and choose read/write access.
+```
+/plugin install contue-cloud --marketplace GetContue/contue
+```
 
-## What’s in the package
+Or add the marketplace first, then install:
 
-- `mcp.json` — remote MCP → `https://getcontue.com/mcp`
-- `skills/contue/` — Contue protocol skill
-- Root `plugin.json` — Agent Plugins manifest
-- `.cursor-plugin/plugin.json` — Cursor plugin manifest
-- Claude Code / Codex manifests under `.claude-plugin/` and `.codex-plugin/`
+```
+/plugin marketplace add GetContue/contue
+/plugin install contue-cloud@getcontue
+```
 
-Server and desktop app code stay private; this repo only contains the open plugin package (MIT).
+**Codex**
+
+```
+codex plugin marketplace add GetContue/contue
+codex plugin add contue-cloud@getcontue
+```
+
+**Cursor**
+
+Add this repository as a plugin source, then install `contue-cloud`.
+
+After installing, the first Contue tool call opens Contue's authorize page: sign in and choose read/write or read-only access.
+
+If you already added `https://getcontue.com/mcp` as a custom connector, remove it after installing the plugin, or you will see the same tools twice.
+
+## What's in the package
+
+- `plugins/contue-cloud/mcp.json`, `.claude-plugin/plugin.json` — the online MCP connection
+- `plugins/contue-cloud/skills/contue-cloud/` — Contue protocol skill
+- `plugins/contue-cloud/skills/contue-screenshots/` — skill for attaching screenshots to issues
+- Manifests for Claude Code, Codex and Cursor, plus marketplace files at the repository root
+
+This repository only contains the open plugin package (MIT). It is updated with each Contue release.
 
 ## Pricing
 
-The plugin itself is free. Contue online includes a free storage allowance; usage beyond that is billed on [getcontue.com](https://getcontue.com/pricing). See [privacy](https://getcontue.com/privacy) and [terms](https://getcontue.com/terms).
+The plugin is free. Contue online includes a free storage allowance; usage beyond that is billed on [getcontue.com](https://getcontue.com/pricing). See [privacy](https://getcontue.com/privacy) and [terms](https://getcontue.com/terms).
 
 ## Docs
 

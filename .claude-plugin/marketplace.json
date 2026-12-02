@@ -1,0 +1,15 @@
+{
+  "name": "getcontue",
+  "description": "Official Contue plugins.",
+  "owner": {
+    "name": "Contue",
+    "url": "https://getcontue.com"
+  },
+  "plugins": [
+    {
+      "name": "contue-cloud",
+      "source": "./plugins/contue-cloud",
+      "description": "Contue for cloud and remote agents: the Contue protocol skill plus the online MCP connection at getcontue.com."
+    }
+  ]
+}
