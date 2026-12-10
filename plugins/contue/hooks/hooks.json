@@ -1,0 +1,49 @@
+{
+  "hooks" : {
+    "PostToolUse" : [
+      {
+        "hooks" : [
+          {
+            "command" : "CONTUE_TIMELINE_HOOK=1 \"$HOME/.contue/bin/contue-mcp\" hook post-tool",
+            "statusMessage" : "Contue comments: check in on first issue",
+            "type" : "command"
+          }
+        ],
+        "matcher" : "contue|^exec$|functions\\.exec"
+      }
+    ],
+    "SessionStart" : [
+      {
+        "hooks" : [
+          {
+            "command" : "CONTUE_TIMELINE_HOOK=1 \"$HOME/.contue/bin/contue-mcp\" hook start",
+            "statusMessage" : "Contue comments: check in",
+            "type" : "command"
+          }
+        ]
+      }
+    ],
+    "Stop" : [
+      {
+        "hooks" : [
+          {
+            "command" : "CONTUE_TIMELINE_HOOK=1 \"$HOME/.contue/bin/contue-mcp\" hook stop",
+            "statusMessage" : "Contue comments: write to issue",
+            "type" : "command"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit" : [
+      {
+        "hooks" : [
+          {
+            "command" : "CONTUE_TIMELINE_HOOK=1 \"$HOME/.contue/bin/contue-mcp\" hook prompt",
+            "statusMessage" : "Contue comments: resend and report failures",
+            "type" : "command"
+          }
+        ]
+      }
+    ]
+  }
+}

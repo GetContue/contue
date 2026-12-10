@@ -1,0 +1,15 @@
+{
+  "author" : {
+    "name" : "Contue",
+    "url" : "https://getcontue.com"
+  },
+  "description" : "Contue local plugin: protocol, comment hooks, and MCP connection in one install.",
+  "homepage" : "https://getcontue.com",
+  "icon" : "./assets/icon.png",
+  "keywords" : [
+    "contue",
+    "mcp"
+  ],
+  "name" : "contue",
+  "version" : "1.0.0"
+}

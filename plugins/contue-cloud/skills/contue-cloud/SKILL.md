@@ -36,11 +36,11 @@ Before editing the issue description, decide how each pending comment will be se
 Results are recorded point by point. One point holds one concrete thing that was finished or got stuck and can be judged on its own. It does not hold the progress of the whole issue or of a whole stage. What has not been done yet is written in a comment or said in the reply. Opinions, reasons, and suggestions also go in a comment. When unsure, ask yourself whether the sentence is one concrete thing that was finished or got stuck. Record by default. There are only two actions:
 
 - Open a new point when code, configuration, or a file was changed. If the change is to an existing point, update that point. Do not open another.
-- Update an existing point after personally checking the current facts it rests on. Submit passed if it still holds, problem if it broke, or fixed if you repaired it. Reading them during a review or an analysis counts; after reviewing a whole piece of work (such as a commit or a diff), go back over the existing points and submit on each one whose facts you checked. When a finding means the point no longer holds, submit problem on that point; a comment alone is not enough.
+- Read the issue before reviewing. Update an existing point after personally checking the current facts it rests on. Submit passed if it still holds, problem if it broke, or fixed if you repaired it. Reading them during a review or an analysis counts; after reviewing a whole piece of work (such as a commit or a diff), go back over the existing points and submit on each one whose facts you checked. When a finding means the point no longer holds, submit problem on that point; a comment alone is not enough.
 
 A problem the existing points do not mention, an unconfirmed suspicion, and a finding that does not belong to this issue go in a comment. They do not open a point. The user decides whether to open another issue.
 
-Put the issue number in the commit message. Register the commit id under commits, and the remote if it was pushed. A commit or a push does not get its own result point. How to write one is in the record_results tool description.
+Try to put the issue number on the first line of the commit message when committing. A commit or a push does not get its own result point.
 
 When code was changed, open a point and report it achieved, even if it was not compiled, run, or committed. Those are not separate points. Say them in the reply. What should stay on the issue goes in a comment.
 

@@ -1,0 +1,29 @@
+{
+  "author" : {
+    "name" : "Contue",
+    "url" : "https://getcontue.com"
+  },
+  "description" : "Contue local plugin: protocol, comment hooks, and MCP connection in one install.",
+  "homepage" : "https://getcontue.com",
+  "interface" : {
+    "capabilities" : [
+      "Interactive",
+      "Write"
+    ],
+    "category" : "Productivity",
+    "composerIcon" : "./assets/icon.png",
+    "developerName" : "Contue",
+    "displayName" : "Contue",
+    "logo" : "./assets/icon.png",
+    "longDescription" : "Includes the Contue protocol (Skill), comment hooks, and the local contue-mcp connection. Installed and updated by the Contue Mac App.",
+    "shortDescription" : "Local Contue protocol, hooks, and connection"
+  },
+  "keywords" : [
+    "contue",
+    "mcp"
+  ],
+  "mcpServers" : "./.mcp.json",
+  "name" : "contue",
+  "skills" : "./skills/",
+  "version" : "1.0.0"
+}

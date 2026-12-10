@@ -1,0 +1,8 @@
+{
+  "mcpServers" : {
+    "contue" : {
+      "command" : "~/.contue/bin/contue-mcp",
+      "type" : "stdio"
+    }
+  }
+}
