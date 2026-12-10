@@ -11,6 +11,8 @@ Works with Claude Code, Codex, Cursor and other agents. Two ways to connect:
 - **On your Mac:** install the app. Free, no account, and issues stay on your computer.
 - **In the cloud:** sign up and install the `contue-cloud` plugin from this repository. For web chats, or tools without plugin support, connect the MCP server on its own: `https://getcontue.com/mcp`.
 
+https://github.com/user-attachments/assets/7e303297-bb08-483d-a939-4d5e2d4d9d41
+
 <img src="assets/shot-issue.png" alt="An issue with its description, results and timeline" width="900">
 
 A real project takes many rounds of discussion, changes and checking, and more than one agent works on it. The usual problems:

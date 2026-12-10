@@ -11,6 +11,8 @@
 - **本机：**安装 Mac 版。免费，无需账号，事项保存在你的电脑上。
 - **云端：**注册账号，安装本仓库里的 `contue-cloud` 插件；网页对话或不支持插件的工具，单独连接 MCP：`https://getcontue.com/mcp`。
 
+https://github.com/user-attachments/assets/35f9feea-59c5-4b12-be84-4d8adbdaf1e8
+
 <img src="assets/shot-issue.png" alt="一个事项：事项说明、结果、时间线" width="900">
 
 一个真实项目往往要经历多轮讨论、修改和检查，参与的也不止一个 Agent。常见的问题是：
