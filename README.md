@@ -4,12 +4,25 @@ English · [简体中文](README.zh-CN.md)
 
 **Let different agents track the same issue: latest description, per-point status, change history.**
 
-[**Download for Mac**](https://getcontue.com/download) (Mac only for now: Apple silicon, macOS 15 or later; the companion phone board app is on its way to the App Store) · [Website](https://getcontue.com)
+Maybe you often switch between agents to talk through the same topic. You ask an agent to sum it up, and by now you're used to copying and pasting, or writing a Markdown file to hand off to the next one.
 
-Works with Claude Code, Codex, Cursor and other agents. Two ways to connect:
+That's neither efficient nor easy to follow. With Contue, you can track a topic as one issue. Every issue has its own number (say, Q12). With the plugin installed, your agents automatically add the relevant discussion as comments on that issue. When you move to the next agent, give it the number and it picks up from there.
 
-- **On your Mac:** install the app. Free, no account, and issues stay on your computer.
-- **In the cloud:** sign up and install the `contue-cloud` plugin from this repository. For web chats, or tools without plugin support, connect the MCP server on its own: `https://getcontue.com/mcp`.
+You can also have an agent consolidate past discussion into an updated issue description at any time, so whoever takes over doesn't have to dig through old comments. And when you do want to look back, the full history is still there.
+
+Results don't have to be buried in one long summary either. Your agents record them point by point. Each point has its own status, managed by a state machine: done, passed review, problem found, fixed. Open the issue and you see which ones still need attention.
+
+Work handed to subagents is written back to the issue the same way, instead of disappearing into a chat. For UI changes, an agent can take before-and-after screenshots, draw boxes around the problem and the change, and attach them to the issue so you can compare and approve them.
+
+Reading and writing issues does cost extra tokens, so Contue keeps that down in a few ways:
+
+1. **Only what changed:** Each agent has its own ledger ID. Reading the same issue again before its context is compacted returns only the changes; after compaction it returns everything again.
+2. **No rereading consolidated content:** Comments already folded into the description aren't handed to the next agent one by one.
+3. **Nothing written twice:** In the Mac app, for agents that support hooks, the agent's reply is captured directly, with no extra tool call.
+
+Contue works through a local MCP server or a cloud HTTP MCP server. Install the Mac app to use it locally: free, no account required, and your records stay on your computer by default. If you use cloud agents, web chats, or don't have a Mac, sign up and connect to the cloud.
+
+Works with Claude Code, Codex, Cursor, and more. Download: [getcontue.com/download](https://getcontue.com/download) (the Mac app requires Apple silicon and macOS 15 or later) · [Website](https://getcontue.com)
 
 https://github.com/user-attachments/assets/7e303297-bb08-483d-a939-4d5e2d4d9d41
 
@@ -129,7 +142,7 @@ Use the plugin or the direct connection, not both. Where no browser is available
 
 - With the Mac app, issues stay on your Mac until you turn on Contue Cloud and choose what to sync.
 - Local use is free with no account. Signing up includes 100 MB of cloud space; paid plans differ only in space and will open later.
-- The phone board app is on its way to the App Store; a web version will be built according to demand.
+- The iPhone board app is on the App Store; a web version will be built according to demand.
 - This repository holds the plugins (MIT licensed): install `plugins/contue-cloud/` from here. `plugins/contue/`, the local plugin, **ships with the Mac app, so you don't need to install it from here.**
 - We plan to open-source the full Mac app later.
 

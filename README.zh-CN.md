@@ -4,12 +4,25 @@
 
 **让不同 Agent 追踪同一个事项：最新说明、逐点状态、变更记录。**
 
-[**下载 Mac 版**](https://getcontue.com/download)（目前仅支持 Mac：Apple 芯片、macOS 15 以上；配套的手机看板 App 正在上架中） · [官网](https://getcontue.com/zh)
+或许你经常在不同 Agent 之间切换沟通同一个话题，需要 Agent 总结当前话题，早已习惯了复制再粘贴，或是写成一篇 Markdown 文件带给下一个 Agent。
 
-支持 Claude Code、Codex、Cursor 等 Agent。两种接法：
+显然，这不是一个高效且直观的方式。现在可以使用 Contue 追踪同一个事项：每个事项有自己的编号（比如 Q12），装上插件后，Agent 会把相关的讨论自动评论到对应的事项下面。换下一个 Agent，报出编号就能接着做。
 
-- **本机：**安装 Mac 版。免费，无需账号，事项保存在你的电脑上。
-- **云端：**注册账号，安装本仓库里的 `contue-cloud` 插件；网页对话或不支持插件的工具，单独连接 MCP：`https://getcontue.com/mcp`。
+你也可以随时让 Agent 整合过往的讨论，形成新的事项说明，接手不用再翻旧内容；而在你有需要的时候，完整的历史信息又都翻得出来。
+
+结果也不必混在一大段总结里。Agent 分条记在事项里，每条有自己的状态，由状态机管理：已执行、复验通过、发现问题、已修复。哪几条待处理，打开就能看到。
+
+派给子 Agent 的任务，完成后同样写回事项，不再埋在对话里。改界面时，Agent 还能截下改前改后的图、框出问题和改动，放进事项对照验收。
+
+当然，让 Agent 读写事项会多消耗一些 Tokens，Contue 也为此做了处理：
+
+1. **按账本号返回差异：** 每个 Agent 有独立账本号，会话压缩前再读同一事项只返回变化部分，压缩后再给全量。
+2. **整合过的内容不重复读：** 已写进事项说明的评论，接手时不再逐条重给。
+3. **记录不用再写一遍：** 本机版在支持钩子的 Agent 上直接收下回答，无需额外调用工具。
+
+Contue 支持本机 MCP 和云端 HTTP MCP。装 Mac 版即可本机使用，免费、无需注册，记录默认存在你的电脑上；云端 Agent、网页对话或没有 Mac 时，注册后连接云端即可。
+
+支持 Claude Code、Codex、Cursor 等。下载：[getcontue.com/download](https://getcontue.com/download)（Mac 版需 Apple 芯片、macOS 15 以上） · [官网](https://getcontue.com/zh)
 
 https://github.com/user-attachments/assets/35f9feea-59c5-4b12-be84-4d8adbdaf1e8
 
@@ -73,9 +86,9 @@ Skill 规定 Agent 何时读取事项、如何记录。讨论内容由回答结�
 
 上图是在我们自己的事项上做的一次搜索：**蓝色**为搜索结果；**铜色**不在前 15 条结果中，是沿提及关系找到的。
 
-- **提及自动建立：**写到另一个事项号，对方事项会增加一条带原文的反向记录。
-- **按语义搜索（可选）：**在本机计算（需安装 Ollama），过去的 Agent 会话也能搜到。
-- **相关事项推送（可选）：**发送消息时把相关事项提供给 Agent，支持 Claude Code、Codex、Antigravity、Z Code。
+- **提及自动建立：** 写到另一个事项号，对方事项会增加一条带原文的反向记录。
+- **按语义搜索（可选）：** 在本机计算（需安装 Ollama），过去的 Agent 会话也能搜到。
+- **相关事项推送（可选）：** 发送消息时把相关事项提供给 Agent，支持 Claude Code、Codex、Antigravity、Z Code。
 
 ## 用 Contue 做 Contue
 
@@ -87,8 +100,8 @@ Skill 规定 Agent 何时读取事项、如何记录。讨论内容由回答结�
 
 ## 使用须知
 
-- **Token：**Skill 会占用上下文，读取和记录事项也会消耗 token。
-- **记录标记：**回答末尾会附一小段标记，钩子据此写入时间线，无需额外的工具调用。格式有误时，下一轮会提示。
+- **Token：** Skill 会占用上下文，读取和记录事项也会消耗 token。
+- **记录标记：** 回答末尾会附一小段标记，钩子据此写入时间线，无需额外的工具调用。格式有误时，下一轮会提示。
 
   ```
   〔recorded Q12〕
@@ -121,7 +134,7 @@ codex plugin add contue-cloud@getcontue
 
 Cursor：把本仓库添加为插件源，再安装 `contue-cloud`。
 
-**网页对话（ChatGPT、Gemini 等）或不支持插件的工具：单独连接 MCP。**添加 `https://getcontue.com/mcp`，登录授权，再上传 [Skill](https://getcontue.com/skills/contue-cloud.zip)，Agent 才会主动记录。
+**网页对话（ChatGPT、Gemini 等）或不支持插件的工具：单独连接 MCP。** 添加 `https://getcontue.com/mcp`，登录授权，再上传 [Skill](https://getcontue.com/skills/contue-cloud.zip)，Agent 才会主动记录。
 
 插件和单独连接只需选一种。远程服务器、云端容器等无法打开浏览器登录的环境，可改用设备码或访问令牌；这类环境上传附件前，需把 `getcontue.com` 加入网络白名单。步骤见[文档](https://getcontue.com/zh/docs)。
 
@@ -129,7 +142,7 @@ Cursor：把本仓库添加为插件源，再安装 `contue-cloud`。
 
 - 使用 Mac 版时，事项默认保存在本机；开启 Contue Cloud 并选择同步内容后才上传。
 - 本机使用免费，无需账号。注册附送 100 MB 云空间；付费套餐仅空间大小不同，后续开放。
-- 手机看板 App 正在上架中；网页版将根据实际需求开发。
+- iPhone 看板 App 已上架 App Store（中国区暂未上架）；网页版将根据实际需求开发。
 - 本仓库包含插件（MIT 许可）：`plugins/contue-cloud/` 从这里安装；`plugins/contue/` 是本机插件，**随 Mac 版安装包提供，无需从这里安装。**
 - Mac 端代码计划在后续完整开源。
 
