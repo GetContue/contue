@@ -1,6 +1,6 @@
 {
   "name": "contue-cloud",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Contue for cloud and remote agents: the Contue protocol skill plus the online MCP connection at getcontue.com.",
   "author": {
     "name": "Contue",

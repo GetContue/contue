@@ -1,14 +1,10 @@
-# Managing issues: editing the description, reporting a settlement, creating an issue
+# Managing issues: editing the description, creating an issue
 
 ## Editing the issue description
 
-Edit the issue description only when the user explicitly asks for it now. If the order is clear about what and where, edit it. Ask only when there is a real fork. The outcome of the work goes in results, not back into the issue description.
+Edit the issue description only when the user explicitly asks for it now. If the order is clear about what and where, edit it. Ask only when there is a real fork.
 
-Call get_issue again before editing. On this machine, edit the original file from the read result, by heading or by a local span. If the original text is not in context, including after context compaction, do not rewrite it from memory. A full rewrite of an existing issue description edits that file too. Creating an issue goes through create_issue. When editing, consider whether the title should change too. A title change is submitted with the settlement. A title-only change does not touch the issue description.
-
-## An issue description edit reports a settlement
-
-Before editing the issue description, decide how each pending comment will be settled. After editing, call update_comments in the same turn. The update_comments tool description says how. "Update the description" is the authorization. Do not ask line by line.
+Call get_issue again before editing. On this machine, edit the original file from the read result, by heading or by a local span. If the original text is not in context, including after context compaction, do not rewrite it from memory. A full rewrite of an existing issue description edits that file too. Creating an issue goes through create_issue. When editing, consider whether the title should change too. Use update_issue to change the title. After editing the description, call update_comments once in the same turn. If the edit has nothing to do with the comments, set keep_pending to true. "Update the description" is the authorization. Do not ask line by line.
 
 ## Creating an issue
 

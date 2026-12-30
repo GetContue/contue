@@ -10,7 +10,7 @@ That's neither efficient nor easy to follow. With Contue, you can track a topic 
 
 You can also have an agent consolidate past discussion into an updated issue description at any time, so whoever takes over doesn't have to dig through old comments. And when you do want to look back, the full history is still there.
 
-Results don't have to be buried in one long summary either. Your agents record them point by point. Each point has its own status, managed by a state machine: done, passed review, problem found, fixed. Open the issue and you see which ones still need attention.
+Results don't have to be buried in one long summary either. Turn on “Log results” in Settings, and your agents record them point by point. Each point has its own status, managed by a state machine: done, passed review, problem found, fixed. Open the issue and you see which ones still need attention.
 
 Work handed to subagents is written back to the issue the same way, instead of disappearing into a chat. For UI changes, an agent can take before-and-after screenshots, draw boxes around the problem and the change, and attach them to the issue so you can compare and approve them.
 
@@ -101,13 +101,10 @@ Three of them: [a screenshot check](examples/settings-screenshot-check.md) · [a
 ## Good to know
 
 - **Tokens:** the Skill takes up context, and reading and recording issues use tokens too.
-- **Record marks:** answers end with a short block that the hook writes to the timeline, with no extra tool call. If one is malformed, you are told on the next turn.
+- **Record marks:** answers end with one line. The hook writes everything above it to the timeline, together with your own message, with no extra tool call. For several issues, write `〔recorded Q4,Q5〕`. If a mark is malformed, you are told on the next turn.
 
   ```
   〔recorded Q12〕
-  〔user_opinion Q12〕
-  Keep the typed input when submit fails.
-  〔/user_opinion〕
   ```
 
 ## Install
